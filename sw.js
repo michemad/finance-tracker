@@ -1,7 +1,7 @@
 // Service worker: rende l'app installabile e la carica anche con rete lenta.
 // I dati (api.php) non vengono mai messi in cache.
-const CACHE = 'finanze-v3';
-const SHELL = ['./', 'index.html', 'app.css?v=3', 'app.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png'];
+const CACHE = 'finanze-v4';
+const SHELL = ['./', 'index.html', 'app.css?v=4', 'app.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

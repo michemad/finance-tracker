@@ -1,22 +1,25 @@
 :root {
-  --bg: #f4f5f7;
+  /* Palette di michemad.it */
+  --navy: #101e32;
+  --bg: #f3f6f8;
   --card: #ffffff;
-  --text: #1c1e21;
-  --muted: #6b7280;
-  --line: #e3e5e8;
-  --accent: #0f5132;
-  --accent-soft: #e6f2ec;
-  --inc: #1a7f4b;
+  --text: #14243b;
+  --muted: #536174;
+  --line: #dce5ec;
+  --accent: #145d8a;
+  --accent-soft: #edf3f7;
+  --accent-light: #9ac7df;
+  --inc: #17795a;
   --exp: #c2410c;
   --danger: #b42318;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04);
+  --shadow: 0 1px 2px rgba(16,30,50,.06), 0 2px 8px rgba(16,30,50,.05);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111315; --card: #1b1e21; --text: #e8eaed; --muted: #9aa0a6;
-    --line: #2c3035; --accent: #3fb27f; --accent-soft: #1d3a2c;
+    --bg: #0b1524; --card: #14243b; --text: #e6edf3; --muted: #a5b2c0;
+    --line: #23364f; --accent: #89c5e4; --accent-soft: #1b3550;
     --inc: #4cc38a; --exp: #f08c55; --danger: #f2756a;
     --shadow: none;
   }
@@ -29,7 +32,7 @@ html, body, button, a, input, select, label { touch-action: manipulation; }
 /* Almeno 16px nei campi, altrimenti Safari zooma quando li tocchi */
 input, select, textarea { font-size: max(16px, 1em); }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--bg); color: var(--text);
   -webkit-tap-highlight-color: transparent;
   font-size: 16px;
@@ -67,6 +70,7 @@ h3 { font-size: 1rem; }
 }
 .btn { color: var(--accent); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.primary, .chips button.active { color: var(--navy) !important; } }
 .btn.danger { color: var(--danger); }
 .btn.small { padding: .4rem .7rem; font-size: .85rem; }
 .btn.wide { width: 100%; }
@@ -79,7 +83,8 @@ h3 { font-size: 1rem; }
   padding: .6rem 1rem; padding-top: calc(.6rem + env(safe-area-inset-top));
   background: var(--card); border-bottom: 1px solid var(--line);
 }
-.brand { font-weight: 700; color: var(--accent); }
+.brand { font-weight: 800; color: var(--text); letter-spacing: -.01em; }
+.brand span { color: var(--accent); }
 .tabs { display: flex; gap: .25rem; flex: 1; }
 .tabs button {
   border: 0; background: none; padding: .5rem .8rem; border-radius: 8px; color: var(--muted); font-weight: 600;
@@ -101,7 +106,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 }
 
 /* ---------- login ---------- */
-.login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: var(--navy); }
 .login-card { width: 100%; max-width: 340px; text-align: center; display: grid; gap: .75rem; padding: 2rem 1.5rem; }
 .login-card img { margin: 0 auto; border-radius: 14px; }
 
@@ -156,7 +161,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .chips button {
   border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .4rem .8rem; font-size: .85rem;
 }
-.chips button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips button.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (prefers-color-scheme: dark) { .chips button.active { background: var(--accent); border-color: var(--accent); } }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
 .kpi { display: flex; flex-direction: column; gap: .2rem; }
 .kpi span { color: var(--muted); font-size: .8rem; }
