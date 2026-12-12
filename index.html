@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f5132">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Finanze">
+  <title>Finanze</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="login" class="login hidden">
+  <form id="login-form" class="card login-card">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <h1>Finanze</h1>
+    <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">Entra</button>
+    <p id="login-error" class="error"></p>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <span class="brand">Finanze</span>
+    <nav class="tabs" id="tabs">
+      <button data-view="add" class="active">＋ Inserisci</button>
+      <button data-view="list">Movimenti</button>
+      <button data-view="report">Report</button>
+      <button data-view="cats">Categorie</button>
+    </nav>
+    <button id="logout" class="link">Esci</button>
+  </header>
+
+  <main>
+    <!-- ---------- INSERIMENTO ---------- -->
+    <section id="view-add" class="view">
+      <div class="entry card">
+        <div class="seg" id="entry-type">
+          <button data-type="expense" class="active">Spesa</button>
+          <button data-type="income">Entrata</button>
+        </div>
+        <div class="amount" id="entry-amount">0,00 €</div>
+        <div class="keypad" id="keypad">
+          <button>1</button><button>2</button><button>3</button>
+          <button>4</button><button>5</button><button>6</button>
+          <button>7</button><button>8</button><button>9</button>
+          <button>,</button><button>0</button><button data-k="del" aria-label="Cancella">⌫</button>
+        </div>
+        <div class="cat-grid" id="entry-cats"></div>
+        <div class="entry-meta">
+          <label>Data<input type="date" id="entry-date"></label>
+          <label>Nota (facoltativa)<input type="text" id="entry-note" maxlength="255" placeholder="es. pizza con amici"></label>
+        </div>
+        <div class="row actions">
+          <button class="btn danger hidden" id="entry-delete">Elimina</button>
+          <button class="btn hidden" id="entry-cancel">Annulla</button>
+          <button class="btn primary grow" id="entry-save">Salva</button>
+        </div>
+      </div>
+      <h3 class="section-title">Ultimi inserimenti</h3>
+      <ul class="tx-list" id="recent-list"></ul>
+    </section>
+
+    <!-- ---------- MOVIMENTI ---------- -->
+    <section id="view-list" class="view hidden">
+      <div class="card">
+        <input type="search" id="list-search" placeholder="Cerca per nota o categoria…">
+      </div>
+      <ul class="tx-list" id="all-list"></ul>
+      <button class="btn wide hidden" id="list-more">Carica altri</button>
+    </section>
+
+    <!-- ---------- REPORT ---------- -->
+    <section id="view-report" class="view hidden">
+      <div class="card filters">
+        <div class="chips" id="period-chips">
+          <button data-p="month" class="active">Questo mese</button>
+          <button data-p="2m">Ultimi 2 mesi</button>
+          <button data-p="3m">Ultimi 3 mesi</button>
+          <button data-p="year">Quest'anno</button>
+          <button data-p="12m">Ultimi 12 mesi</button>
+          <button data-p="custom">Personalizzato</button>
+        </div>
+        <div class="row hidden" id="custom-range">
+          <label class="grow">Dal<input type="date" id="f-from"></label>
+          <label class="grow">Al<input type="date" id="f-to"></label>
+        </div>
+        <div class="row">
+          <label class="grow">Categoria
+            <select id="f-category"><option value="">Tutte le categorie</option></select>
+          </label>
+        </div>
+        <p class="muted" id="period-label"></p>
+      </div>
+
+      <div class="kpis">
+        <div class="card kpi"><span>Entrate</span><strong class="pos" id="k-income">–</strong></div>
+        <div class="card kpi"><span>Spese</span><strong class="neg" id="k-expense">–</strong></div>
+        <div class="card kpi"><span>Saldo</span><strong id="k-balance">–</strong></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <h3>Per categoria</h3>
+            <div class="seg small" id="donut-type">
+              <button data-type="expense" class="active">Spese</button>
+              <button data-type="income">Entrate</button>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Ripartizione per categoria"></svg>
+            <ul class="legend" id="donut-legend"></ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Entrate e spese per mese</h3>
+            <div class="legend-inline">
+              <span><i class="sw inc"></i>Entrate</span><span><i class="sw exp"></i>Spese</span>
+            </div>
+          </div>
+          <div id="bars" class="bars"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Dettaglio movimenti</h3>
+          <a class="btn small" id="export-csv" href="#">Esporta CSV</a>
+        </div>
+        <input type="search" id="table-search" placeholder="Cerca nella tabella…">
+        <div class="table-wrap">
+          <table class="tx-table">
+            <thead><tr><th>Data</th><th>Categoria</th><th>Nota</th><th class="num">Importo</th></tr></thead>
+            <tbody id="tx-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CATEGORIE ---------- -->
+    <section id="view-cats" class="view hidden">
+      <div class="card">
+        <h3 id="cat-form-title">Nuova categoria</h3>
+        <form id="cat-form">
+          <input type="hidden" id="cat-id">
+          <div class="row">
+            <label class="icon-field">Icona<input type="text" id="cat-icon" maxlength="4" placeholder="🙂"></label>
+            <label class="grow">Nome<input type="text" id="cat-name" maxlength="60" required></label>
+            <label class="color-field">Colore<input type="color" id="cat-color" value="#1565c0"></label>
+          </div>
+          <div class="seg" id="cat-type">
+            <button type="button" data-type="expense" class="active">Spesa</button>
+            <button type="button" data-type="income">Entrata</button>
+          </div>
+          <div class="row actions">
+            <button type="button" class="btn hidden" id="cat-cancel">Annulla</button>
+            <button type="submit" class="btn primary grow">Salva categoria</button>
+          </div>
+        </form>
+      </div>
+      <h3 class="section-title">Spese</h3>
+      <ul class="cat-list" id="cats-expense"></ul>
+      <h3 class="section-title">Entrate</h3>
+      <ul class="cat-list" id="cats-income"></ul>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>

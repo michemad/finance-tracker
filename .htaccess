@@ -1,0 +1,31 @@
+# Finance Tracker - regole Apache
+Options -Indexes
+
+# Forza HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Blocca l'accesso diretto ai file di configurazione e di documentazione
+<FilesMatch "^(config\.php|README\.md|.*\.sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Il manifest della PWA
+AddType application/manifest+json .webmanifest
+
+# Il service worker non va mai messo in cache dal browser
+<Files "sw.js">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</Files>

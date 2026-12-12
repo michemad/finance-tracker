@@ -1,0 +1,8 @@
+# Configurazione con credenziali reali (usa config.example.php come modello)
+config.php
+
+# Dati personali importati
+import/*.sql
+
+# File di sistema macOS
+.DS_Store
