@@ -469,12 +469,15 @@ function renderBars(monthly, from, to) {
   const step = niceStep(rawMax / 4);
   const ticks = Math.max(1, Math.ceil(rawMax / step));
   const maxCents = step * ticks * 100;
-  const H = 240, top = 12, bottom = 28, left = 58, right = 8;
-  const slot = Math.max(46, Math.min(110, (el.clientWidth - left - right) / data.length || 60));
+  const H = 240, top = 12, bottom = 28, left = 46, right = 4;
+  const avail = Math.max(200, el.clientWidth || 300);
+  // Le barre si adattano alla larghezza; scorrimento orizzontale solo oltre ~2 anni
+  const slot = Math.max(20, Math.min(110, (avail - left - right) / data.length));
   const W = left + right + slot * data.length;
   const ph = H - top - bottom;
-  const bw = Math.min(22, slot * 0.32);
+  const bw = Math.max(3, Math.min(22, slot * 0.36));
   const y = v => top + ph - (v / maxCents) * ph;
+  const many = data.length > 6;
 
   let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
   for (let i = 0; i <= ticks; i++) {
@@ -486,11 +489,12 @@ function renderBars(monthly, from, to) {
     const cx = left + slot * i + slot / 2;
     const [yr, mo] = d.month.split('-');
     const hi = ph * d.income / maxCents, he = ph * d.expense / maxCents;
-    s += `<rect class="b-inc" x="${cx - bw - 1}" y="${top + ph - hi}" width="${bw}" height="${Math.max(hi, 0)}" rx="3">
+    const label = many ? MONTHS[+mo - 1] : `${MONTHS[+mo - 1]} ${yr.slice(2)}`;
+    s += `<rect class="b-inc" x="${cx - bw - 1}" y="${top + ph - hi}" width="${bw}" height="${Math.max(hi, 0)}" rx="2">
             <title>${MONTHS[+mo - 1]} ${yr} – Entrate ${fmt(d.income)}</title></rect>
-          <rect class="b-exp" x="${cx + 1}" y="${top + ph - he}" width="${bw}" height="${Math.max(he, 0)}" rx="3">
+          <rect class="b-exp" x="${cx + 1}" y="${top + ph - he}" width="${bw}" height="${Math.max(he, 0)}" rx="2">
             <title>${MONTHS[+mo - 1]} ${yr} – Spese ${fmt(d.expense)} · Saldo ${fmt(d.income - d.expense)}</title></rect>
-          <text class="axis" x="${cx}" y="${H - 9}" text-anchor="middle">${MONTHS[+mo - 1]} ${yr.slice(2)}</text>`;
+          <text class="axis" x="${cx}" y="${H - 9}" text-anchor="middle"${many && slot < 30 ? ' font-size="9"' : ''}>${label}</text>`;
   });
   s += '</svg>';
   el.innerHTML = s;

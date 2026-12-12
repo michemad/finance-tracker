@@ -168,15 +168,15 @@ main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 .kpi span { color: var(--muted); font-size: .8rem; }
 .kpi strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 520px) { .kpi strong { font-size: 1rem; } .kpis { gap: .4rem; } .kpi { padding: .7rem; } }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.grid2 > .card { margin-bottom: 0; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.grid2 > .card { margin-bottom: 0; min-width: 0; }
 .grid2 + .card { margin-top: 1rem; }
-@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 
 .donut-wrap { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 #donut { width: 190px; height: 190px; flex: none; margin: 0 auto; }
 #donut text { fill: var(--text); }
-.legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 200px; font-size: .88rem; }
+.legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: min(200px, 100%); font-size: .88rem; }
 .legend li { display: flex; align-items: center; gap: .5rem; padding: .28rem 0; border-bottom: 1px solid var(--line); }
 .legend li:last-child { border-bottom: 0; }
 .legend .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
